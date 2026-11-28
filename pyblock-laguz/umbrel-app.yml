@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: pyblock-laguz
 category: bitcoin
 name: Laguz
-version: "0.1.15"
+version: "0.1.16"
 tagline: PyBLOCK Crew XBT Lightning Node Blake2b
 icon: https://b.pyblock.xyz:8443/assets/umbrel/pyblock-laguz.svg
 description: >-
@@ -34,10 +34,11 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  Security fixes from Alby Hub 1.24.7 (crashes). Apps can now cap how long a payment may stay locked
-  (pay_invoice max_cltv over Nostr Wallet Connect; the hub advertises laguz_max_cltv), which you need to be
-  a maker on PyBLOCK Exchange. Two wallets of the same hub can now pay each other's BOLT 12 offers.
-  Same channels, same data, same 24-word recovery phrase: nothing to do.
+  LND lightning-fork 0.21.8-beta-blake2b.24.1 (based on lnd 0.21.8). LND now keeps running while PATUM
+  restarts or warms up, instead of shutting down and taking every channel offline. Channels that stayed
+  opening, or closes that never resolved, on a pruned node are found again (the first start after the
+  update may take a little longer while it rescans). Steadier cooperative closes and reconnections.
+  Hub 0.1.12 unchanged. Same channels, same data, same 24-word recovery phrase: nothing to do.
 widgets:
   - id: "stats"
     type: "four-stats"
