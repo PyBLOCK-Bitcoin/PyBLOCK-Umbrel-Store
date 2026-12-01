@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: pyblock-laguz
 category: bitcoin
 name: Laguz
-version: "0.1.16"
+version: "0.1.17"
 tagline: PyBLOCK Crew XBT Lightning Node Blake2b
 icon: https://b.pyblock.xyz:8443/assets/umbrel/pyblock-laguz.svg
 description: >-
@@ -34,11 +34,9 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  LND lightning-fork 0.21.8-beta-blake2b.24.1 (based on lnd 0.21.8). LND now keeps running while PATUM
-  restarts or warms up, instead of shutting down and taking every channel offline. Channels that stayed
-  opening, or closes that never resolved, on a pruned node are found again (the first start after the
-  update may take a little longer while it rescans). Steadier cooperative closes and reconnections.
-  Hub 0.1.12 unchanged. Same channels, same data, same 24-word recovery phrase: nothing to do.
+  Hub 0.1.13. The market price reference now comes from NonKYC (BTC/SPM x SPM/USD, BTC being Bitcoin on
+  BLAKE2b and SPM the SHA-256 chain) instead of Neoxa, which is closing. LND unchanged
+  (lightning-fork 0.21.8-beta-blake2b.24.1). Same channels, same data, same 24-word recovery phrase: nothing to do.
 widgets:
   - id: "stats"
     type: "four-stats"
