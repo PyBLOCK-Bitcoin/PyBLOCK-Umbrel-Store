@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: pyblock-laguz
 category: bitcoin
 name: Laguz
-version: "0.1.18"
+version: "0.1.19"
 tagline: PyBLOCK Crew XBT Lightning Node Blake2b
 icon: https://b.pyblock.xyz:8443/assets/umbrel/pyblock-laguz.svg
 description: >-
@@ -34,10 +34,10 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  LND lightning-fork 0.21.8-beta-blake2b.24.4: fixes a newly opened channel that could be force-closed after a
-  reconnection and a restart. Hub 0.1.14: NonKYC renamed its market, and the hub's backup source for the market
-  price now reads the new one, so the price keeps showing when PyBLØCK's price service cannot be reached.
-  Same channels, same data, same 24-word recovery phrase: nothing to do.
+  LND lightning-fork 0.21.8-beta-blake2b.24.5: after a channel is resized with a splice, the amount it can carry
+  in flight at once now grows to match the new size (before, a channel opened at 1M and grown to 2M stayed limited
+  to 990k). The higher limit applies once the node at the other end of the channel runs this version too.
+  Same hub (0.1.14), same channels, same data, same 24-word recovery phrase: nothing to do.
 widgets:
   - id: "stats"
     type: "four-stats"
