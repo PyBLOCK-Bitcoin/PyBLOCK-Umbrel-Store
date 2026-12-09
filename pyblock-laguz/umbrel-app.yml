@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: pyblock-laguz
 category: bitcoin
 name: Laguz
-version: "0.1.19"
+version: "0.1.20"
 tagline: PyBLOCK Crew XBT Lightning Node Blake2b
 icon: https://b.pyblock.xyz:8443/assets/umbrel/pyblock-laguz.svg
 description: >-
@@ -34,10 +34,12 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  LND lightning-fork 0.21.8-beta-blake2b.24.5: after a channel is resized with a splice, the amount it can carry
-  in flight at once now grows to match the new size (before, a channel opened at 1M and grown to 2M stayed limited
-  to 990k). The higher limit applies once the node at the other end of the channel runs this version too.
-  Same hub (0.1.14), same channels, same data, same 24-word recovery phrase: nothing to do.
+  Security fixes from an independent review of the Laguz Hub source by anonymous users. A connection with the
+  node-admin permission can no longer hand sats to the other side when it opens a channel, the funding fee rate
+  has a ceiling, and the daily channel-opening limit now survives a restart. The first-time setup screen now
+  limits password attempts like the rest of the hub. A Nostr Wallet Connect connection can no longer create
+  another one with node-admin rights. On a new install, the Lightning seed is stored before the wallet is
+  created. Hub 0.1.20, same LND, same channels, same data, same 24-word recovery phrase: nothing to do.
 widgets:
   - id: "stats"
     type: "four-stats"
