@@ -8,7 +8,7 @@ services:
       PROXY_AUTH_ADD: "false"   # the hub has its own unlock password
 
   lnd:
-    image: registry.gitlab.com/astrolexis-group1/laguz/lnd:v0.21.8-beta-blake2b.24.5-laguz2@sha256:LND_DIGEST_PENDING
+    image: registry.gitlab.com/astrolexis-group1/laguz/lnd:v0.21.8-beta-blake2b.24.5-laguz2@sha256:5e7ddc621c4fb894dc979005824b3e6e743256525b2b7e107cef5db5825bb5ed
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 5m
@@ -43,7 +43,7 @@ services:
         ipv4_address: ${APP_LAGUZ_LND_IP}
 
   hub:
-    image: registry.gitlab.com/astrolexis-group1/laguz/hub:0.1.21@sha256:HUB_DIGEST_PENDING
+    image: registry.gitlab.com/astrolexis-group1/laguz/hub:0.1.21@sha256:e86e6a89b204f83e9f54fb953ac20e816bf1194d5597f2ac5479ecc57ec3eb38
     user: "1000:1000"
     restart: unless-stopped
     depends_on:
