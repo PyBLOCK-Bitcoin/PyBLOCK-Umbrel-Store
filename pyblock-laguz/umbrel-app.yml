@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: pyblock-laguz
 category: bitcoin
 name: Laguz
-version: "0.1.20"
+version: "0.1.21"
 tagline: PyBLOCK Crew XBT Lightning Node Blake2b
 icon: https://b.pyblock.xyz:8443/assets/umbrel/pyblock-laguz.svg
 description: >-
@@ -34,12 +34,13 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  Security fixes from an independent review of the Laguz Hub source by anonymous users. A connection with the
-  node-admin permission can no longer hand sats to the other side when it opens a channel, the funding fee rate
-  has a ceiling, and the daily channel-opening limit now survives a restart. The first-time setup screen now
-  limits password attempts like the rest of the hub. A Nostr Wallet Connect connection can no longer create
-  another one with node-admin rights. On a new install, the Lightning seed is stored before the wallet is
-  created. Hub 0.1.20, same LND, same channels, same data, same 24-word recovery phrase: nothing to do.
+  LND and the hub are rebuilt with Go 1.27.5, which fixes six Go vulnerabilities that let a crafted request make
+  them use too much CPU or memory. The public source of Laguz now matches these images exactly, and the images are
+  built from its tag: it now shows code the images already had (BOLT 12 offers over Nostr Wallet Connect; PyBLOCK
+  hash rentals do not count against the budget of a connection, only for payments to the PyBLOCK node; a local
+  settle endpoint that stays off unless configured). Swaps now use Lightning Fork Swap (Boltz for XBT) by default;
+  until now the swap screen pointed at Boltz for Bitcoin (SHA-256), which cannot swap XBT. Hub 0.1.21, LND
+  .24.5-laguz2 (same LND code), same channels, same data, same 24-word recovery phrase: nothing to do.
 widgets:
   - id: "stats"
     type: "four-stats"
