@@ -8,7 +8,7 @@ services:
       PROXY_AUTH_ADD: "false"   # the hub has its own unlock password
 
   lnd:
-    image: registry.gitlab.com/astrolexis-group1/laguz/lnd:v0.21.8-beta-blake2b.24.9-laguz1@sha256:LND_DIGEST_PENDING
+    image: registry.gitlab.com/astrolexis-group1/laguz/lnd:v0.21.8-beta-blake2b.24.9-laguz1@sha256:733829374c8ef94e74f8ec31664868a68b3e27ddf5e13c7ae2b7c0aee8dc38fc
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 5m
