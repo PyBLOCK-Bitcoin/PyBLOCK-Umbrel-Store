@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: pyblock-laguz
 category: bitcoin
 name: Laguz
-version: "0.1.22"
+version: "0.1.23"
 tagline: PyBLOCK Crew XBT Lightning Node Blake2b
 icon: https://b.pyblock.xyz:8443/assets/umbrel/pyblock-laguz.svg
 description: >-
@@ -34,13 +34,16 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  LND moves to lightning-fork .24.9. BOLT 12 offers can now leave out the node id, so holding an offer no longer
-  tells anyone which node issued it, and invoices with blinded paths are paid only over those paths. After a
-  splice-in, a channel's largest forwardable payment grows with its new capacity, and a splice no longer leaves
-  gossip for the channel's old id behind (Core Lightning peers dropped the connection over it). Mined coins paid
-  straight to the wallet now show when each can be spent, and the wallet follows the end of the long coinbase
-  maturity after the RDTS expiry. Hub 0.1.21 (unchanged), LND .24.9-laguz1, same channels, same data, same 24-word
-  recovery phrase: nothing to do.
+  Two new things in the wallet, both about keeping your node safe. (1) Out-of-date notice: when a newer Laguz or
+  Lightning node software is published, a notice at the top of every screen says which version you run, which is
+  current and how to update. For this, once a day Laguz downloads PyBLØCK's public version list; nothing about your
+  wallet or node is sent (the site sees your IP address, as any website does). To turn it off, set
+  LAGUZ_VERSION_CHECK to "false" in the app's docker-compose.yml. (2) Settings → Seen from outside?: one button asks
+  PyBLØCK's checker to try, from the internet, the ports that should never be reachable on a home node (Bitcoin RPC,
+  Lightning control, this wallet page, the Umbrel dashboard, SSH, Remote Desktop, databases) and shows what answered
+  and how to close it. It tests only your own address, never logs in, and is sent nothing but port numbers; nothing
+  happens until you press the button. Hub 0.1.23, LND .24.9-laguz1 (unchanged), same channels, same data, same
+  24-word recovery phrase: nothing to do.
 widgets:
   - id: "stats"
     type: "four-stats"

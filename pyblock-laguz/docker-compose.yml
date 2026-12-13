@@ -43,7 +43,7 @@ services:
         ipv4_address: ${APP_LAGUZ_LND_IP}
 
   hub:
-    image: registry.gitlab.com/astrolexis-group1/laguz/hub:0.1.21@sha256:e86e6a89b204f83e9f54fb953ac20e816bf1194d5597f2ac5479ecc57ec3eb38
+    image: registry.gitlab.com/astrolexis-group1/laguz/hub:0.1.23@sha256:HUB_DIGEST_PENDING
     user: "1000:1000"
     restart: unless-stopped
     depends_on:
@@ -64,6 +64,9 @@ services:
       LAGUZ_EXPLORER_URL: https://mempool.guide              # explorer opened by "view transaction" links; your own mempool: http://umbrel.local:3006
       RELAY: wss://nostr.pyblock.xyz:8443
       LAGUZ_PRICE_URL: https://b.pyblock.xyz:8443/api/app/blake2b_widgets.php
+      LAGUZ_PLATFORM: umbrel                                 # the version notice says "update Laguz in the App Store" and judges the LND that comes with this app
+      LAGUZ_EXPOSURE_PORTS: "hub:2177,panel:80,ln_p2p:9935"  # host ports of this app + the Umbrel dashboard: what "Seen from the internet?" tests besides its fixed list
+      # LAGUZ_VERSION_CHECK: "false"                         # uncomment to stop the daily download of PyBLØCK's public version list
       AUTO_LINK_ALBY_ACCOUNT: "false"
       SEND_EVENTS_TO_ALBY: "false"
     volumes:
