@@ -8,7 +8,7 @@ services:
       # Umbrel's login stays in front: the settings page has no password of its own
 
   web:
-    image: registry.gitlab.com/astrolexis-group1/pyblock-hashrate-agent/agent:0.4.5@sha256:d127bc5262fa536fe7510ad31b6bab81fbede9ce8901e1c8ab8efc1e2c4b7f3d
+    image: registry.gitlab.com/astrolexis-group1/pyblock-hashrate-agent/agent:0.4.7@sha256:afd9c08e5450aba1f9ffd22bc488579c332ef19c244aecb85efe2e15b368bcc4
     user: "1000:1000"
     init: true
     # settings saved from the page → the agent exits (code 3) and comes back with them
