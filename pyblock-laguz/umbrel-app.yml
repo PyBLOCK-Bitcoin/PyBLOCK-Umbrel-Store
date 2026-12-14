@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: pyblock-laguz
 category: bitcoin
 name: Laguz
-version: "0.1.23"
+version: "0.1.24"
 tagline: PyBLOCK Crew XBT Lightning Node Blake2b
 icon: https://b.pyblock.xyz:8443/assets/umbrel/pyblock-laguz.svg
 description: >-
@@ -34,16 +34,7 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  Two new things in the wallet, both about keeping your node safe. (1) Out-of-date notice: when a newer Laguz or
-  Lightning node software is published, a notice at the top of every screen says which version you run, which is
-  current and how to update. For this, once a day Laguz downloads PyBLØCK's public version list; nothing about your
-  wallet or node is sent (the site sees your IP address, as any website does). To turn it off, set
-  LAGUZ_VERSION_CHECK to "false" in the app's docker-compose.yml. (2) Settings → Seen from outside?: one button asks
-  PyBLØCK's checker to try, from the internet, the ports that should never be reachable on a home node (Bitcoin RPC,
-  Lightning control, this wallet page, the Umbrel dashboard, SSH, Remote Desktop, databases) and shows what answered
-  and how to close it. It tests only your own address, never logs in, and is sent nothing but port numbers; nothing
-  happens until you press the button. Hub 0.1.23, LND .24.9-laguz1 (unchanged), same channels, same data, same
-  24-word recovery phrase: nothing to do.
+  Stronger unlock passwords. A new password (first setup, or Settings → Unlock Password) needs at least 12 characters and cannot be a common word with numbers around it or a keyboard sequence; a Generate button makes a strong one and shows it once so you can write it down. If the password you use today is weaker, it keeps working and a notice at the top asks you to change it: it protects your wallet and your backups, and someone on your network could guess a short one. Same channels, same data: nothing else to do.
 widgets:
   - id: "stats"
     type: "four-stats"

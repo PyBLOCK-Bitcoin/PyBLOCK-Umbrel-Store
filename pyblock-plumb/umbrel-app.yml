@@ -7,7 +7,7 @@ storage:
   dataRoot: data
 category: bitcoin
 name: PATUM (Plumb)
-version: "29.5.1.knots20260508.plumb16"
+version: "29.5.1.knots20260508.plumb16.1"
 tagline: PyBLOCK Crew XBT PATUM Plumb Node Blake2b
 description: >-
   Plumb is Bitcoin Knots plus the spam filters its maintainers have reviewed,
@@ -43,12 +43,7 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  Plumb 16, the signed release by Jason Sopko (same Bitcoin Knots 29.5.1 base as Plumb 15): -rejectbpub now finds
-  fake multisig keys anywhere in a witness script, including reveals that put OP_1 OP_EQUAL after the multisig
-  (knots#525). Those transactions, about 50 kvB each with 325 inputs, were still relayed and mined by Plumb 15 and
-  have filled blocks since height 983334; your node now refuses them. Only mempool policy changes, so the node keeps
-  its chain. User agent now /Satoshi:29.5.1/Knots:20260508/PATUM:1.0.7(...)/Plumb:16/.
-  Same data and settings: nothing else to do.
+  Security: Tor's control port now has its own random password on every install. Until now this app, like Umbrel's own Bitcoin apps, used one fixed password that is the same for everybody, and that port is reachable from every other app on your Umbrel, so any of them could have controlled this node's Tor. Nothing to do: the new password is made the first time the app starts after this update. Same node, same data and settings.
 widgets:
   - id: "stats"
     type: "four-stats"
