@@ -61,6 +61,28 @@ fi
 
 . "${BITCOIN_ENV_FILE}"
 
+# Tor control password: random per install, kept in .env with the RPC credentials (PyBLOCK 2026-12-14). Upstream
+# ships one fixed password for everybody and Tor's control port is on the Umbrel apps network.
+if [[ -z "${APP_BITCOIN_KNOTS_TOR_CONTROL_PASS:-}" ]] || [[ -z "${APP_BITCOIN_KNOTS_TOR_CONTROL_HASH:-}" ]]; then
+	{
+		flock -w 10 9 || true
+		. "${BITCOIN_ENV_FILE}"
+		if [[ -z "${APP_BITCOIN_KNOTS_TOR_CONTROL_PASS:-}" ]] || [[ -z "${APP_BITCOIN_KNOTS_TOR_CONTROL_HASH:-}" ]]; then
+			TOR_CONTROL=$("${EXPORTS_APP_DIR}/scripts/torcontrol.py" 2>/dev/null) || TOR_CONTROL=""
+			if [[ "${TOR_CONTROL}" =~ ^[0-9a-f]{48}\ 16:[0-9A-F]{58}$ ]]; then
+				echo "export APP_BITCOIN_KNOTS_TOR_CONTROL_PASS='${TOR_CONTROL%% *}'" >> "${BITCOIN_ENV_FILE}"
+				echo "export APP_BITCOIN_KNOTS_TOR_CONTROL_HASH='${TOR_CONTROL##* }'" >> "${BITCOIN_ENV_FILE}"
+			fi
+		fi
+	} 9>>"${BITCOIN_ENV_FILE}.lock"
+	. "${BITCOIN_ENV_FILE}"
+fi
+# if it could not be made (no python3?), Tor and the node still need a matching pair: the old fixed one
+if [[ -z "${APP_BITCOIN_KNOTS_TOR_CONTROL_PASS:-}" ]] || [[ -z "${APP_BITCOIN_KNOTS_TOR_CONTROL_HASH:-}" ]]; then
+	export APP_BITCOIN_KNOTS_TOR_CONTROL_PASS="moneyprintergobrrr"
+	export APP_BITCOIN_KNOTS_TOR_CONTROL_HASH="16:39AF5EEFA4FC1D986022FDFB13663669FE50FB6DE9A3B4FE4FC7D82010"
+fi
+
 # echo "${APP_BITCOIN_KNOTS_COMMAND}"
 
 rpc_hidden_service_file="${EXPORTS_TOR_DATA_DIR}/app-${EXPORTS_APP_ID}-rpc/hostname"

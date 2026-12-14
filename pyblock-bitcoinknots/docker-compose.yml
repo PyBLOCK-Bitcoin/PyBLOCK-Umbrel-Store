@@ -41,7 +41,7 @@ services:
       TOR_HOST: "${APP_BITCOIN_KNOTS_TOR_PROXY_IP}" # proxy, onion, torcontrol
       TOR_SOCKS_PORT: "9050" # proxy, onion
       TOR_CONTROL_PORT: "9051" # torcontrol
-      TOR_CONTROL_PASSWORD: "moneyprintergobrrr" # torpassword
+      TOR_CONTROL_PASSWORD: "${APP_BITCOIN_KNOTS_TOR_CONTROL_PASS}" # torpassword (random per install, exports.sh)
       I2P_HOST: "${APP_BITCOIN_KNOTS_I2P_DAEMON_IP}" # i2psam
       I2P_SAM_PORT: "7656" # i2psam
 
