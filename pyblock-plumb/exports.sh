@@ -68,7 +68,13 @@ if [[ -z "${APP_PLUMB_NODE_TOR_CONTROL_PASS:-}" ]] || [[ -z "${APP_PLUMB_NODE_TO
 		flock -w 10 9 || true
 		. "${BITCOIN_ENV_FILE}"
 		if [[ -z "${APP_PLUMB_NODE_TOR_CONTROL_PASS:-}" ]] || [[ -z "${APP_PLUMB_NODE_TOR_CONTROL_HASH:-}" ]]; then
-			TOR_CONTROL=$("${EXPORTS_APP_DIR}/scripts/torcontrol.py" 2>/dev/null) || TOR_CONTROL=""
+			# inline (an app update does not add new files inside existing folders such as scripts/):
+			# Tor's HashedControlPassword (RFC 2440 iterated+salted S2K, SHA-1, count byte 0x60), as `tor --hash-password`
+			TOR_CONTROL=$(python3 -I -c 'import hashlib,os
+pw,salt=os.urandom(24).hex(),os.urandom(8);c=0x60;n=(16+(c&15))<<((c>>4)+6);d=salt+pw.encode();h=hashlib.sha1()
+while n>0:
+    h.update(d[:n]);n-=len(d)
+print(pw,"16:"+(salt+bytes([c])+h.digest()).hex().upper())' 2>/dev/null) || TOR_CONTROL=""
 			if [[ "${TOR_CONTROL}" =~ ^[0-9a-f]{48}\ 16:[0-9A-F]{58}$ ]]; then
 				echo "export APP_PLUMB_NODE_TOR_CONTROL_PASS='${TOR_CONTROL%% *}'" >> "${BITCOIN_ENV_FILE}"
 				echo "export APP_PLUMB_NODE_TOR_CONTROL_HASH='${TOR_CONTROL##* }'" >> "${BITCOIN_ENV_FILE}"
