@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: pyblock-laguz
 category: bitcoin
 name: Laguz
-version: "0.1.24"
+version: "0.1.25"
 tagline: PyBLOCK Crew XBT Lightning Node Blake2b
 icon: https://b.pyblock.xyz:8443/assets/umbrel/pyblock-laguz.svg
 description: >-
@@ -34,7 +34,7 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  Stronger unlock passwords. A new password (first setup, or Settings → Unlock Password) needs at least 12 characters and cannot be a common word with numbers around it or a keyboard sequence; a Generate button makes a strong one and shows it once so you can write it down. If the password you use today is weaker, it keeps working and a notice at the top asks you to change it: it protects your wallet and your backups, and someone on your network could guess a short one. Same channels, same data: nothing else to do.
+  Safer connections and payments. A connection link that brings its own key can no longer pose as an app from the app list, and "accept connections to other apps" is never ticked in advance. A connection allowed to create other connections can no longer give away more than its own budget: what it creates needs a budget, gets only permissions it has, and stops working with it. Budgets show sats and BTC, and a budget below 1 sat is an error (it used to mean no limit). Payments: a Lightning-address invoice for another amount is refused; the confirmation page shows the recipient node, the maximum routing fee and the description marked as written by the recipient; on-chain sends ask for confirmation with the fee your node estimates and refuse more than 500 sat/vB. The Backup page no longer says copies are made automatically: download your channel backup after opening or closing channels and keep it off this machine. Connections that apps created with an older version are not covered by the new limits: review them in Connections. Same channels, same data: nothing else to do.
 widgets:
   - id: "stats"
     type: "four-stats"
