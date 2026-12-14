@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: pyblock-hashrate-agent
 category: bitcoin
 name: PyBLØCK Hashrate Agent
-version: "0.4.7"
+version: "0.4.8"
 tagline: Rent out your BLAKE2b rig on Nostr, or rent hashrate, paid per tranche in Lightning XBT
 icon: https://b.pyblock.xyz:8443/assets/umbrel/pyblock-hashrate-agent.svg
 description: >-
@@ -47,6 +47,6 @@ path: ""
 defaultUsername: ""
 defaultPassword: ""
 releaseNotes: >-
-  0.4.7: rent requests can no longer flood your agent. Anybody with a Nostr key can send them; a refused one now gets a reply (and a webhook call) at most 3 times an hour per sender and reason, 30 an hour in all, and the next rent_rejected webhook says how many were skipped. tranche_paid reaches your webhook for the first tranche and then at most every 15 minutes, with the tranches paid since the last call. Rentals themselves are unchanged.
+  0.4.8: a new agent can no longer be claimed by whoever opens its page first. Until you save your settings, the page asks for a one-time setup code that the agent prints in its log (docker logs <container>) and keeps in setup-code in its data folder; on Umbrel there is no code, Umbrel's own login is in front. Wrong passwords are limited to 10 a minute per address, so nobody else can lock you out, and a new settings password needs at least 12 characters (a shorter one you already have keeps working). Rentals are unchanged.
 submitter: PyBLOCK Crew
 submission: https://t.me/pyblockpool
