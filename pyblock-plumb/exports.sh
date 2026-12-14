@@ -65,7 +65,8 @@ fi
 # ships one fixed password for everybody and Tor's control port is on the Umbrel apps network.
 if [[ -z "${APP_PLUMB_NODE_TOR_CONTROL_PASS:-}" ]] || [[ -z "${APP_PLUMB_NODE_TOR_CONTROL_HASH:-}" ]]; then
 	{
-		flock -w 10 9 || true
+		# without the lock, write nothing this time (two writers could mix a password with the other's hash)
+		TOR_LOCKED=0; flock -w 10 9 2>/dev/null && TOR_LOCKED=1
 		. "${BITCOIN_ENV_FILE}"
 		if [[ -z "${APP_PLUMB_NODE_TOR_CONTROL_PASS:-}" ]] || [[ -z "${APP_PLUMB_NODE_TOR_CONTROL_HASH:-}" ]]; then
 			# inline (an app update does not add new files inside existing folders such as scripts/):
@@ -75,16 +76,18 @@ pw,salt=os.urandom(24).hex(),os.urandom(8);c=0x60;n=(16+(c&15))<<((c>>4)+6);d=sa
 while n>0:
     h.update(d[:n]);n-=len(d)
 print(pw,"16:"+(salt+bytes([c])+h.digest()).hex().upper())' 2>/dev/null) || TOR_CONTROL=""
-			if [[ "${TOR_CONTROL}" =~ ^[0-9a-f]{48}\ 16:[0-9A-F]{58}$ ]]; then
-				echo "export APP_PLUMB_NODE_TOR_CONTROL_PASS='${TOR_CONTROL%% *}'" >> "${BITCOIN_ENV_FILE}"
-				echo "export APP_PLUMB_NODE_TOR_CONTROL_HASH='${TOR_CONTROL##* }'" >> "${BITCOIN_ENV_FILE}"
+			if [[ "${TOR_LOCKED}" = 1 ]] && [[ "${TOR_CONTROL}" =~ ^[0-9a-f]{48}\ 16:[0-9A-F]{58}$ ]]; then
+				# both lines in ONE write, so a reader never sees half of them; a failed write must not stop the app
+				printf "export APP_PLUMB_NODE_TOR_CONTROL_PASS='%s'\nexport APP_PLUMB_NODE_TOR_CONTROL_HASH='%s'\n" \
+					"${TOR_CONTROL%% *}" "${TOR_CONTROL##* }" >> "${BITCOIN_ENV_FILE}" 2>/dev/null || true
 			fi
 		fi
-	} 9>>"${BITCOIN_ENV_FILE}.lock"
+	} 9>>"${BITCOIN_ENV_FILE}.lock" 2>/dev/null || true
 	. "${BITCOIN_ENV_FILE}"
 fi
 # if it could not be made (no python3?), Tor and the node still need a matching pair: the old fixed one
 if [[ -z "${APP_PLUMB_NODE_TOR_CONTROL_PASS:-}" ]] || [[ -z "${APP_PLUMB_NODE_TOR_CONTROL_HASH:-}" ]]; then
+	echo "Warning (${EXPORTS_APP_ID:-pyblock-plumb}): could not make a Tor control password; using the old fixed one for now." >&2
 	export APP_PLUMB_NODE_TOR_CONTROL_PASS="moneyprintergobrrr"
 	export APP_PLUMB_NODE_TOR_CONTROL_HASH="16:39AF5EEFA4FC1D986022FDFB13663669FE50FB6DE9A3B4FE4FC7D82010"
 fi
