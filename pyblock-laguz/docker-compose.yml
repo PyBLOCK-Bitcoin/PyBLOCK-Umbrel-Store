@@ -43,7 +43,7 @@ services:
         ipv4_address: ${APP_LAGUZ_LND_IP}
 
   hub:
-    image: registry.gitlab.com/astrolexis-group1/laguz/hub:0.1.27@sha256:HUB_DIGEST_PENDING
+    image: registry.gitlab.com/astrolexis-group1/laguz/hub:0.1.27@sha256:ec816a71f7fb76729ded43ddac36199166642dc396e033012442b62af5fc4a5e
     user: "1000:1000"
     restart: unless-stopped
     depends_on:
