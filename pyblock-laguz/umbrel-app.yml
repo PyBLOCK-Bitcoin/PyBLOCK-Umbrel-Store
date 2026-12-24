@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: pyblock-laguz
 category: bitcoin
 name: Laguz
-version: "0.1.26"
+version: "0.1.27"
 tagline: PyBLOCK Crew XBT Lightning Node Blake2b
 icon: https://b.pyblock.xyz:8443/assets/umbrel/pyblock-laguz.svg
 description: >-
@@ -34,7 +34,7 @@ gallery:
 path: ""
 defaultPassword: ""
 releaseNotes: >-
-  A copy of your channel backup off this machine, and a way to test it. Optional and off until you turn it on in Settings → Backup: Laguz then sends your channel backup to PyBLØCK's server when your channels change and once a day. The backup is encrypted by LND with a key from your 24 words, so the server cannot read it; it does learn your node's public key, your address, roughly how many channels you have and when they change. No account: requests are signed with your node key in a way no app can obtain. Copies are kept at least 180 days after the last upload, longer unless the server is full. To restore on a new Umbrel you then need only your 24 words: Import Recovery Phrase → Fetch my channel backup from PyBLØCK (your channels are closed and the funds come back on-chain). New: Test my backup (checks the copy opens with your node key and holds every open channel) and a 3-word check of your written seed, with a quiet reminder every 90 days. Same channels, same data: nothing else to do.
+  Fixes brought over from Alby Hub 1.24.3 to 1.24.11. A connection can no longer settle or cancel a hold invoice that another connection created, and a payment hash can be used by only one incoming invoice. A payment that just failed cannot be retried for 10 seconds, and a payment hash is used by one outgoing payment only. Budgets are checked in millisats, so small payments no longer slip past them. Expired requests from apps are ignored. A payment is no longer shown as failed when the link to LND drops while it is on its way, and received payments are matched to the right transaction. Swap out leaves 2 % below the provider's maximum for fees, and a refund always needs its swap id.
 widgets:
   - id: "stats"
     type: "four-stats"
